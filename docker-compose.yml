@@ -1,0 +1,17 @@
+services:
+  onlygantt:
+    build: .
+    container_name: onlygantt
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./projects:/app/projects
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      WORKSPACE_DIR: /app/projects
+      CHROMIUM_EXECUTABLE_PATH: /usr/bin/chromium
+    restart: unless-stopped

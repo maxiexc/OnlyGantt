@@ -1,0 +1,23 @@
+{
+  "name": "onlygantt",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first Gantt chart web application with CPM scheduling, iCalendar (.ics) holiday detection, single-page vector PDF export, and AI/MCP collaboration.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspace=@onlygantt/core && npm run build --workspace=@onlygantt/server && npm run build --workspace=@onlygantt/web",
+    "test": "npm run test --workspaces --if-present",
+    "test:core": "npm run test --workspace=@onlygantt/core",
+    "test:server": "npm run test --workspace=@onlygantt/server",
+    "typecheck": "npm run build --workspace=@onlygantt/core && npm run typecheck --workspaces --if-present",
+    "dev:server": "npm run dev --workspace=@onlygantt/server",
+    "dev:web": "npm run dev --workspace=@onlygantt/web",
+    "start": "npm run start --workspace=@onlygantt/server",
+    "mcp": "npm run mcp --workspace=@onlygantt/server"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+**/.onlygantt-ai.json
+projects/*
+!projects/sample-q4-core.gantt.json
+*.log
+coverage/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+[Unit]
+Description=only_gantt Web Application
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/onlygantt
+Environment=NODE_ENV=production
+Environment=HOST=0.0.0.0
+Environment=PORT=3000
+Environment=WORKSPACE_DIR=/opt/onlygantt/projects
+EnvironmentFile=-/opt/onlygantt/.env
+ExecStart=/usr/bin/node /opt/onlygantt/packages/server/dist/index.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
